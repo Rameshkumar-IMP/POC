@@ -1,0 +1,359 @@
+/* UserCard Component Styles */
+
+.user-card {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  min-height: 80px;
+}
+
+.user-card--clickable {
+  cursor: pointer;
+}
+
+.user-card--clickable:hover,
+.user-card--hovered {
+  border-color: #007bff;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.user-card--compact {
+  padding: 0.75rem;
+  min-height: 60px;
+}
+
+.user-card--compact .user-card__avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.user-card--compact .user-card__name {
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.user-card--compact .user-card__email {
+  font-size: 0.8rem;
+}
+
+.user-card--detailed {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+  min-height: auto;
+}
+
+.user-card--detailed .user-card__avatar {
+  align-self: center;
+  margin-bottom: 1rem;
+}
+
+.user-card--detailed .user-card__content {
+  width: 100%;
+  text-align: center;
+}
+
+.user-card--detailed .user-card__details {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e1e5e9;
+  width: 100%;
+}
+
+/* Avatar */
+.user-card__avatar {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.user-card--detailed .user-card__avatar {
+  margin-right: 0;
+}
+
+.user-card__avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-card__avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.user-card__status-indicator {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.user-card__status-indicator--inactive {
+  background-color: #dc3545;
+}
+
+/* Content */
+.user-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-card__header {
+  margin-bottom: 0.5rem;
+}
+
+.user-card__name {
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  line-height: 1.2;
+}
+
+.user-card__username {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-weight: 400;
+}
+
+.user-card__email {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6c757d;
+  line-height: 1.3;
+  word-break: break-all;
+}
+
+/* Details (detailed variant) */
+.user-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.user-card__detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.user-card__detail-label {
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.user-card__status {
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.user-card__status--active {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.user-card__status--inactive {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.user-card__date {
+  color: #495057;
+  font-weight: 500;
+}
+
+/* Actions */
+.user-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: 1rem;
+  flex-shrink: 0;
+}
+
+.user-card--detailed .user-card__actions {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  margin-left: 0;
+}
+
+.user-card__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #6c757d;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.user-card__action:hover {
+  background-color: #f8f9fa;
+  color: #495057;
+}
+
+.user-card__action--edit:hover {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.user-card__action--delete:hover {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+/* Loading state */
+.user-card--loading {
+  pointer-events: none;
+}
+
+.user-card__skeleton {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.user-card__avatar-skeleton {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  margin-right: 1rem;
+}
+
+.user-card__content-skeleton {
+  flex: 1;
+}
+
+.user-card__name-skeleton {
+  height: 16px;
+  width: 60%;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.user-card__email-skeleton {
+  height: 14px;
+  width: 80%;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .user-card {
+    padding: 0.75rem;
+  }
+  
+  .user-card--detailed {
+    padding: 1rem;
+  }
+  
+  .user-card__avatar {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .user-card__name {
+    font-size: 0.9rem;
+  }
+  
+  .user-card__email {
+    font-size: 0.8rem;
+  }
+  
+  .user-card__actions {
+    margin-left: 0.5rem;
+  }
+  
+  .user-card__action {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .user-card {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+  }
+  
+  .user-card__name {
+    color: #f7fafc;
+  }
+  
+  .user-card__username,
+  .user-card__email {
+    color: #a0aec0;
+  }
+  
+  .user-card__detail-label {
+    color: #a0aec0;
+  }
+  
+  .user-card__date {
+    color: #cbd5e0;
+  }
+  
+  .user-card__action {
+    color: #a0aec0;
+  }
+  
+  .user-card__action:hover {
+    background-color: #4a5568;
+    color: #e2e8f0;
+  }
+  
+  .user-card--detailed .user-card__details {
+    border-top-color: #4a5568;
+  }
+}
